@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6C3CE9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cartoon AI Studio" />
+  <title>Cartoon AI Studio — Hindi Shorts Maker (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #F5F3FF;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F9F7FF;
+      --primary: #6C3CE9;
+      --accent-pink: #FF4D8D;
+      --accent-cyan: #00C2FF;
+      --text-main: #18132B;
+      --text-muted: #645C80;
+      --border: #E7E1FA;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 10px 28px rgba(48, 25, 117, 0.08);
+      --shadow-btn: 0 10px 24px rgba(108, 60, 233, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #EDE9FE 0%, #FFF1F7 50%, #ECFEFF 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg-app);
+      padding-bottom: 36px;
+      box-shadow: 0 0 50px rgba(34, 15, 85, 0.14);
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, #6C3CE9 0%, #9D4EDD 55%, #FF4D8D 100%);
+      color: #fff;
+      padding: 18px 18px 22px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 24px rgba(108, 60, 233, 0.28);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .brand-title { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.76rem; opacity: 0.92; font-weight: 500; }
+
+    .demo-pill {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .demo-notice-banner {
+      margin: 14px 16px 0;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      color: #92400E;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .content { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 15px; }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .section-label .badge {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #EFE9FF;
+      color: var(--primary);
+    }
+
+    .prompt-box {
+      width: 100%;
+      min-height: 118px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      resize: vertical;
+      outline: none;
+    }
+
+    .prompt-box:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(108, 60, 233, 0.12);
+    }
+
+    .prompt-helpers {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+    .prompt-helpers::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex: 0 0 auto;
+      border: 1.5px solid #E2D9FF;
+      background: #F6F3FF;
+      color: #4C28B8;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 4-column grid for Character & Scene pickers */
+    .option-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .mini-card {
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 10px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .mini-card .icon { font-size: 1.45rem; }
+    .mini-card .label { font-size: 0.72rem; font-weight: 700; color: var(--text-main); }
+
+    .mini-card.active {
+      border-color: var(--primary);
+      background: #EFE9FF;
+      box-shadow: 0 4px 12px rgba(108, 60, 233, 0.15);
+    }
+
+    .hindi-panel {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FDF2F8 100%);
+      border: 1.5px solid #FDE2CE;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toggle-row + .toggle-row {
+      padding-top: 8px;
+      border-top: 1px dashed #F3D4DF;
+    }
+
+    .hindi-title-wrap { display: flex; align-items: center; gap: 10px; }
+
+    .flag-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .hindi-title { font-size: 0.88rem; font-weight: 700; }
+    .hindi-sub { font-size: 0.73rem; color: var(--text-muted); }
+
+    .switch { position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: #D5CEE8; transition: 0.25s; border-radius: 999px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 22px; width: 22px;
+      left: 3px; bottom: 3px; background-color: white;
+      transition: 0.25s; border-radius: 50%;
+    }
+    input:checked + .slider { background: linear-gradient(135deg, #FF7A00, #FF4D8D); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    .voice-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .voice-pill {
+      border: 1.5px solid #F3D4DF;
+      background: #FFFFFF;
+      border-radius: 11px;
+      padding: 8px 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .voice-pill.active {
+      background: #FF4D8D;
+      border-color: #FF4D8D;
+      color: #FFFFFF;
+    }
+
+    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .style-card {
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      text-align: left;
+      font-family: inherit;
+    }
+    .style-card .emoji-art {
+      width: 42px; height: 42px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.4rem;
+    }
+    .style-2d .emoji-art { background: linear-gradient(135deg, #FFE066, #FF9F1C); }
+    .style-3d .emoji-art { background: linear-gradient(135deg, #00C2FF, #6C3CE9); }
+    .style-name { font-weight: 800; font-size: 0.9rem; }
+    .style-desc { font-size: 0.73rem; color: var(--text-muted); line-height: 1.3; }
+    .style-card.active { border-color: var(--primary); background: #F4F0FF; }
+    .style-card.active::after {
+      content: "✓"; position: absolute; top: 10px; right: 10px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); color: #fff; font-size: 0.75rem; font-weight: 800;
+      display: grid; place-items: center;
+    }
+
+    .duration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .duration-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 11px 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .duration-btn span { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+    .duration-btn.active { border-color: var(--accent-cyan); background: #ECFAFF; color: #0369A1; }
+
+    .format-strip {
+      margin-top: 12px; background: #F1F5F9; border-radius: 12px;
+      padding: 10px 12px; display: flex; align-items: center;
+      justify-content: space-between; font-size: 0.78rem; font-weight: 700;
+    }
+    .shorts-badge {
+      background: #FF0000; color: #fff; padding: 3px 8px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+    }
+
+    .generate-btn {
+      width: 100%; border: none; border-radius: 18px; padding: 16px 20px;
+      font-family: inherit; font-size: 1.05rem; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #6C3CE9 0%, #EC4899 55%, #FF8A00 100%);
+      box-shadow: var(--shadow-btn); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .generate-btn:active { transform: scale(0.98); }
+    .generate-btn:disabled { opacity: 0.75; }
+
+    .loading-box {
+      display: none; text-align: center; padding: 18px 14px;
+      background: #F8F5FF; border-radius: var(--radius-md);
+      border: 1.5px dashed #C4B5FD; margin-bottom: 14px;
+    }
+    .loading-box.active { display: block; }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid #E5DEFF;
+      border-top-color: var(--primary); border-radius: 50%;
+      margin: 0 auto 10px; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-step { font-size: 0.84rem; font-weight: 700; color: var(--primary); }
+
+    .preview-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .preview-tag {
+      background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A;
+      font-size: 0.68rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+    }
+
+    .shorts-frame-wrap { display: flex; justify-content: center; }
+    .shorts-frame {
+      width: 100%; max-width: 280px; aspect-ratio: 9 / 16;
+      background: #120E24; border-radius: 22px; overflow: hidden;
+      position: relative; box-shadow: 0 14px 30px rgba(18, 14, 36, 0.28);
+      border: 3px solid #2A214A;
+    }
+    canvas#previewCanvas { width: 100%; height: 100%; display: block; }
+
+    .canvas-overlay-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .watermark-pill {
+      background: rgba(0, 0, 0, 0.58); color: #FDE047;
+      font-size: 0.64rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+    }
+    .style-pill-overlay {
+      background: rgba(108, 60, 233, 0.84); color: #fff;
+      font-size: 0.64rem; font-weight: 700; padding: 4px 8px; border-radius: 999px;
+    }
+
+    .player-controls { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .scrubber-row { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+    .progress-bar-bg { flex: 1; height: 8px; background: #E9E4FA; border-radius: 999px; overflow: hidden; cursor: pointer; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6C3CE9, #FF4D8D); border-radius: 999px; }
+
+    .control-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .secondary-btn {
+      border: 1.5px solid var(--border); background: #F8F6FF; color: var(--text-main);
+      border-radius: 14px; padding: 12px 10px; font-family: inherit;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+
+    .download-btn {
+      width: 100%; border: none; border-radius: 16px; padding: 14px 18px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .download-btn:disabled { opacity: 0.65; }
+
+    .script-preview {
+      margin-top: 6px; background: #F8F7FC; border-radius: 12px;
+      padding: 12px; border: 1px solid var(--border); font-size: 0.81rem; line-height: 1.5;
+    }
+    .script-preview-title {
+      font-weight: 800; font-size: 0.74rem; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 6px;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #18132B; color: #fff; padding: 11px 18px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; transition: transform 0.28s ease;
+      z-index: 99; max-width: 90%; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🎬</div>
+          <div>
+            <div class="brand-title">Cartoon AI Studio</div>
+            <div class="brand-sub">Hindi Shorts Cartoon Maker</div>
+          </div>
+        </div>
+        <span class="demo-pill">Demo v2</span>
+      </div>
+    </header>
+
+    <div class="demo-notice-banner" role="note">
+      <span aria-hidden="true">ℹ️</span>
+      <div>
+        <strong>Demo Preview Mode:</strong> This shows the app interface and plays an interactive animated canvas preview. Cloud AI video rendering is not connected yet.
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- 1. Story Prompt -->
+      <section class="card">
+        <div class="section-label">
+          <span>1. Your Story Prompt</span>
+          <span class="badge">1-Tap Idea</span>
+        </div>
+        <textarea
+          id="storyPrompt"
+          class="prompt-box"
+          placeholder="Apni cartoon kahani Hindi ya English mein likhein...&#10;Example: एक चालाक बंदर को जादुई आम का पेड़ मिला!"
+        ></textarea>
+        <div class="prompt-helpers">
+          <button type="button" class="chip-btn" data-char="monkey" data-scene="village" data-prompt="एक चालाक बंदर और जादुई आम का पेड़ — गाँव की मज़ेदार कहानी">🐒 बंदर और जादुई आम</button>
+          <button type="button" class="chip-btn" data-char="robot" data-scene="city" data-prompt="एक मज़ेदार रोबोट ने शहर में चाय की दुकान खोली">🤖 चाय वाला रोबोट</button>
+          <button type="button" class="chip-btn" data-char="lion" data-scene="jungle" data-prompt="छोटा शेर और नन्हे पक्षी की जंगल में दोस्ती">🦁 शेर और दोस्त</button>
+          <button type="button" class="chip-btn" data-char="kid" data-scene="school" data-prompt="राजू का जादुई पेंसिल बॉक्स स्कूल में कमाल दिखाता है">🎒 जादुई पेंसिल</button>
+        </div>
+      </section>
+
+      <!-- 2. Character & Background Scene -->
+      <section class="card">
+        <div class="section-label">
+          <span>2. Hero Character</span>
+          <span class="badge">4 Characters</span>
+        </div>
+        <div class="option-grid-4" id="characterGroup">
+          <button type="button" class="mini-card active" data-char="monkey">
+            <span class="icon">🐒</span>
+            <span class="label">Monkey</span>
+          </button>
+          <button type="button" class="mini-card" data-char="lion">
+            <span class="icon">🦁</span>
+            <span class="label">Lion</span>
+          </button>
+          <button type="button" class="mini-card" data-char="robot">
+            <span class="icon">🤖</span>
+            <span class="label">Robot</span>
+          </button>
+          <button type="button" class="mini-card" data-char="kid">
+            <span class="icon">🧒</span>
+            <span class="label">Kid</span>
+          </button>
+        </div>
+
+        <div class="section-label" style="margin-top:14px;">
+          <span>3. Background Scene</span>
+          <span class="badge">4 Worlds</span>
+        </div>
+        <div class="option-grid-4" id="sceneGroup">
+          <button type="button" class="mini-card active" data-scene="village">
+            <span class="icon">🌾</span>
+            <span class="label">Gaon</span>
+          </button>
+          <button type="button" class="mini-card" data-scene="jungle">
+            <span class="icon">🌴</span>
+            <span class="label">Jungle</span>
+          </button>
+          <button type="button" class="mini-card" data-scene="city">
+            <span class="icon">🏙️</span>
+            <span class="label">City</span>
+          </button>
+          <button type="button" class="mini-card" data-scene="school">
+            <span class="icon">🏫</span>
+            <span class="label">School</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Hindi Voice & Background Music -->
+      <section class="card">
+        <div class="section-label">
+          <span>4. Hindi Audio &amp; Music</span>
+          <span class="badge">हिंदी + BGM</span>
+        </div>
+        <div class="hindi-panel">
+          <div class="toggle-row">
+            <div class="hindi-title-wrap">
+              <div class="flag-badge">🇮🇳</div>
+              <div>
+                <div class="hindi-title">Hindi Narration &amp; Dialogue</div>
+                <div class="hindi-sub">हिंदी वॉयस और डायलॉग कैप्शन</div>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="hindiVoiceToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="voice-pills" id="voiceStyleGroup">
+            <button type="button" class="voice-pill active" data-voice="storyteller">🎙️ Storyteller</button>
+            <button type="button" class="voice-pill" data-voice="kids">🧒 Kids</button>
+            <button type="button" class="voice-pill" data-voice="dramatic">🎭 Dramatic</button>
+          </div>
+
+          <div class="toggle-row">
+            <div class="hindi-title-wrap">
+              <div class="flag-badge">🎵</div>
+              <div>
+                <div class="hindi-title">Cartoon Background Music</div>
+                <div class="hindi-sub">हल्का कार्टून म्यूज़िक (Demo BGM)</div>
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="bgmToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 2D/3D Style & Duration -->
+      <section class="card">
+        <div class="section-label">
+          <span>5. Style &amp; Length</span>
+          <span class="badge">9:16 Shorts</span>
+        </div>
+        <div class="style-grid" id="styleGroup">
+          <button type="button" class="style-card style-2d active" data-style="2D">
+            <div class="emoji-art">🎨</div>
+            <div class="style-name">2D Cartoon</div>
+            <div class="style-desc">Bright flat colors &amp; bold lines</div>
+          </button>
+          <button type="button" class="style-card style-3d" data-style="3D">
+            <div class="emoji-art">🧊</div>
+            <div class="style-name">3D Cartoon</div>
+            <div class="style-desc">Soft 3D lighting &amp; depth</div>
+          </button>
+        </div>
+
+        <div class="duration-grid" id="durationGroup" style="margin-top:12px;">
+          <button type="button" class="duration-btn active" data-duration="30">30s<span>Quick</span></button>
+          <button type="button" class="duration-btn" data-duration="40">40s<span>Story</span></button>
+          <button type="button" class="duration-btn" data-duration="60">60s<span>Full</span></button>
+        </div>
+
+        <div class="format-strip">
+          <span>📱 Vertical 9:16 (1080×1920)</span>
+          <span class="shorts-badge">YouTube Shorts</span>
+        </div>
+      </section>
+
+      <!-- Generate Button -->
+      <button type="button" id="generateBtn" class="generate-btn">
+        <span>✨</span>
+        <span>Generate Cartoon Video</span>
+      </button>
+
+      <!-- Preview Section -->
+      <section class="card" id="previewSection">
+        <div class="preview-header">
+          <div class="section-label" style="margin-bottom:0;"><span>6. Video Preview</span></div>
+          <span class="preview-tag">SIMULATED DEMO PREVIEW</span>
+        </div>
+
+        <div class="loading-box" id="loadingBox">
+          <div class="spinner"></div>
+          <div class="loading-step" id="loadingStep">Preparing demo preview...</div>
+        </div>
+
+        <div class="shorts-frame-wrap">
+          <div class="shorts-frame">
+            <canvas id="previewCanvas" width="360" height="640"></canvas>
+            <div class="canvas-overlay-top">
+              <span class="watermark-pill">DEMO PREVIEW</span>
+              <span class="style-pill-overlay" id="overlayStyleBadge">2D • 30s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <div class="scrubber-row">
+            <span id="currentTimeLabel">0:00</span>
+            <div class="progress-bar-bg" id="progressTrack">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+            <span id="totalTimeLabel">0:30</span>
+          </div>
+
+          <div class="control-buttons">
+            <button type="button" class="secondary-btn" id="playPauseBtn">▶️ Play Preview</button>
+            <button type="button" class="secondary-btn" id="speakHindiBtn">🔊 Test Hindi Voice</button>
+          </div>
+
+          <div class="script-preview">
+            <div class="script-preview-title">Hindi Story Script (Demo)</div>
+            <div id="scriptText">
+              Tap <strong>Generate Cartoon Video</strong> above to preview your story in 9:16 Shorts format.
+            </div>
+          </div>
+
+          <button type="button" id="downloadBtn" class="download-btn">
+            <span>⬇️</span>
+            <span>Download Demo Video (.webm)</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const state = {
+        character: "monkey",
+        scene: "village",
+        hindiVoiceEnabled: true,
+        bgmEnabled: true,
+        voiceType: "storyteller",
+        style: "2D",
+        duration: 30,
+        isPlaying: false,
+        elapsed: 0,
+        lastFrameTime: null,
+        rafId: null,
+        activeLineIndex: -1
+      };
+
+      const storyPromptEl = document.getElementById("storyPrompt");
+      const characterGroup = document.getElementById("characterGroup");
+      const sceneGroup = document.getElementById("sceneGroup");
+      const hindiToggleEl = document.getElementById("hindiVoiceToggle");
+      const bgmToggleEl = document.getElementById("bgmToggle");
+      const voiceStyleGroup = document.getElementById("voiceStyleGroup");
+      const styleGroup = document.getElementById("styleGroup");
+      const durationGroup = document.getElementById("durationGroup");
+      const generateBtn = document.getElementById("generateBtn");
+      const loadingBox = document.getElementById("loadingBox");
+      const loadingStep = document.getElementById("loadingStep");
+      const previewSection = document.getElementById("previewSection");
+      const canvas = document.getElementById("previewCanvas");
+      const ctx = canvas.getContext("2d");
+      const overlayStyleBadge = document.getElementById("overlayStyleBadge");
+      const currentTimeLabel = document.getElementById("currentTimeLabel");
+      const totalTimeLabel = document.getElementById("totalTimeLabel");
+      const progressTrack = document.getElementById("progressTrack");
+      const progressFill = document.getElementById("progressFill");
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const speakHindiBtn = document.getElementById("speakHindiBtn");
+      const scriptTextEl = document.getElementById("scriptText");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2900);
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${m}:${rem < 10 ? "0" : ""}${rem}`;
+      }
+
+      // Lightweight Web Audio Cartoon BGM
+      let audioCtx = null;
+      let bgmTimer = null;
+      const bgmNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+      let noteStep = 0;
+
+      function startBGM() {
+        if (!state.bgmEnabled) return;
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        stopBGM();
+        bgmTimer = setInterval(() => {
+          if (!state.isPlaying || !state.bgmEnabled || !audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = bgmNotes[noteStep % bgmNotes.length];
+          noteStep++;
+          const now = audioCtx.currentTime;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }, 320);
+      }
+
+      function stopBGM() {
+        if (bgmTimer) {
+          clearInterval(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      // Sample Prompt Chips
+      document.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          storyPromptEl.value = btn.dataset.prompt;
+          if (btn.dataset.char) selectChar(btn.dataset.char);
+          if (btn.dataset.scene) selectScene(btn.dataset.scene);
+          showToast("Sample story, character & scene loaded!");
+        });
+      });
+
+      function selectChar(charName) {
+        state.character = charName;
+        characterGroup.querySelectorAll(".mini-card").forEach((c) => {
+          c.classList.toggle("active", c.dataset.char === charName);
+        });
+        drawScene(state.elapsed);
+      }
+
+      function selectScene(sceneName) {
+        state.scene = sceneName;
+        sceneGroup.querySelectorAll(".mini-card").forEach((c) => {
+          c.classList.toggle("active", c.dataset.scene === sceneName);
+        });
+        drawScene(state.elapsed);
+      }
+
+      characterGroup.addEventListener("click", (e) => {
+        const card = e.target.closest(".mini-card");
+        if (card) selectChar(card.dataset.char);
+      });
+
+      sceneGroup.addEventListener("click", (e) => {
+        const card = e.target.closest(".mini-card");
+        if (card) selectScene(card.dataset.scene);
+      });
+
+      hindiToggleEl.addEventListener("change", () => {
+        state.hindiVoiceEnabled = hindiToggleEl.checked;
+        if (!state.hindiVoiceEnabled && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        drawScene(state.elapsed);
+      });
+
+      bgmToggleEl.addEventListener("change", () => {
+        state.bgmEnabled = bgmToggleEl.checked;
+        if (state.bgmEnabled && state.isPlaying) startBGM();
+        else stopBGM();
+      });
+
+      voiceStyleGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".voice-pill");
+        if (!btn) return;
+        voiceStyleGroup.querySelectorAll(".voice-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.voiceType = btn.dataset.voice;
+      });
+
+      styleGroup.addEventListener("click", (e) => {
+        const card = e.target.closest(".style-card");
+        if (!card) return;
+        styleGroup.querySelectorAll(".style-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        state.style = card.dataset.style;
+        updateMetaBadges();
+        drawScene(state.elapsed);
+      });
+
+      durationGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest(".duration-btn");
+        if (!btn) return;
+        durationGroup.querySelectorAll(".duration-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.duration = Number(btn.dataset.duration);
+        if (state.elapsed > state.duration) state.elapsed = 0;
+        updateMetaBadges();
+        updateTimelineUI();
+      });
+
+      function updateMetaBadges() {
+        overlayStyleBadge.textContent = `${state.style} • ${state.duration}s`;
+        totalTimeLabel.textContent = formatTime(state.duration);
+      }
+
+      function getDemoDialogueBeats() {
+        const raw = (storyPromptEl.value || "").trim();
+        const topic = raw ? raw.slice(0, 44) + (raw.length > 44 ? "..." : "") : "हमारी नई कार्टून कहानी";
+
+        const charHindi = {
+          monkey: "नन्हा बंदर",
+          lion: "छोटा शेर",
+          robot: "रॉबो दोस्त",
+          kid: "राजू"
+        }[state.character];
+
+        const sceneHindi = {
+          village: "प्यारे से गाँव",
+          jungle: "हरे-भरे जंगल",
+          city: "चमकते शहर",
+          school: "रंग-बिरंगे स्कूल"
+        }[state.scene];
+
+        if (!state.hindiVoiceEnabled) {
+          return [
+            { speaker: "Title", text: topic },
+            { speaker: "Character", text: `${charHindi} in ${state.scene} (${state.style} Demo)` },
+            { speaker: "Action", text: "Fun Cartoon Animation Sequence" },
+            { speaker: "Outro", text: "Like & Subscribe for more Shorts!" }
+          ];
+        }
+
+        return [
+          { speaker: "सूत्रधार (Narrator)", text: `${sceneHindi} में शुरू होती है कहानी: "${topic}"` },
+          { speaker: `${charHindi} (Hero)`, text: "अरे वाह! आज का दिन तो बहुत ही मज़ेदार और जादुई होने वाला है!" },
+          { speaker: "दोस्त (Buddy)", text: "चलो मिलकर इस अनोखे कारनामे को पूरा करते हैं!" },
+          { speaker: "सूत्रधार (Moral)", text: "और इस तरह दोस्ती और सूझ-बूझ से सब खुश हो गए! लाइक ज़रूर करें!" }
+        ];
+      }
+
+      function speakHindiLine(text) {
+        if (!state.hindiVoiceEnabled || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "hi-IN";
+          utter.rate = state.voiceType === "kids" ? 1.08 : 0.96;
+          utter.pitch = state.voiceType === "kids" ? 1.35 : state.voiceType === "dramatic" ? 0.9 : 1.05;
+          const voices = window.speechSynthesis.getVoices();
+          const hiVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
+          if (hiVoice) utter.voice = hiVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      generateBtn.addEventListener("click", () => {
+        const prompt = storyPromptEl.value.trim();
+        if (!prompt) {
+          storyPromptEl.focus();
+          showToast("Pehle ek story prompt likhein ya sample chip chunein!");
+          return;
+        }
+
+        stopPlayback();
+        state.elapsed = 0;
+        state.activeLineIndex = -1;
+        generateBtn.disabled = true;
+        loadingBox.classList.add("active");
+        previewSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        const steps = [
+          "1/3 • Writing Hindi dialogue beats (Demo)...",
+          `2/3 • Loading ${state.character} in ${state.scene} (${state.style})...`,
+          `3/3 • Syncing 9:16 YouTube Shorts (${state.duration}s)...`
+        ];
+
+        let idx = 0;
+        loadingStep.textContent = steps[0];
+        const timer = setInterval(() => {
+          idx++;
+          if (idx < steps.length) {
+            loadingStep.textContent = steps[idx];
+          } else {
+            clearInterval(timer);
+            loadingBox.classList.remove("active");
+            generateBtn.disabled = false;
+            renderScriptSummary();
+            startPlayback();
+            showToast("Demo preview ready! (Simulated preview)");
+          }
+        }, 550);
+      });
+
+      function renderScriptSummary() {
+        const beats = getDemoDialogueBeats();
+        scriptTextEl.innerHTML = beats
+          .map((b) => `<div style="margin-bottom:4px;"><strong>${escapeHtml(b.speaker)}:</strong> ${escapeHtml(b.text)}</div>`)
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      }
+
+      playPauseBtn.addEventListener("click", () => {
+        if (state.isPlaying) {
+          stopPlayback();
+        } else {
+          if (state.elapsed >= state.duration) state.elapsed = 0;
+          startPlayback();
+        }
+      });
+
+      speakHindiBtn.addEventListener("click", () => {
+        const beats = getDemoDialogueBeats();
+        const line = beats[Math.max(0, state.activeLineIndex)] || beats[0];
+        if (!("speechSynthesis" in window)) {
+          showToast("Voice preview unavailable in this viewer.");
+          return;
+        }
+        if (!state.hindiVoiceEnabled) {
+          showToast("Hindi Narration toggle on karein.");
+          return;
+        }
+        speakHindiLine(line.text);
+        showToast("Playing Hindi voice sample...");
+      });
+
+      progressTrack.addEventListener("click", (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        state.elapsed = ratio * state.duration;
+        updateTimelineUI();
+        drawScene(state.elapsed);
+      });
+
+      function startPlayback() {
+        state.isPlaying = true;
+        playPauseBtn.textContent = "⏸️ Pause Preview";
+        state.lastFrameTime = performance.now();
+        startBGM();
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      function stopPlayback() {
+        state.isPlaying = false;
+        playPauseBtn.textContent = "▶️ Play Preview";
+        stopBGM();
+        if (state.rafId) cancelAnimationFrame(state.rafId);
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      }
+
+      function tick(now) {
+        if (!state.isPlaying) return;
+        const dt = (now - state.lastFrameTime) / 1000;
+        state.lastFrameTime = now;
+        state.elapsed += dt;
+
+        if (state.elapsed >= state.duration) {
+          state.elapsed = state.duration;
+          updateTimelineUI();
+          drawScene(state.elapsed);
+          stopPlayback();
+          return;
+        }
+
+        updateTimelineUI();
+        drawScene(state.elapsed);
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      function updateTimelineUI() {
+        currentTimeLabel.textContent = formatTime(state.elapsed);
+        progressFill.style.width = `${Math.min(100, (state.elapsed / state.duration) * 100)}%`;
+      }
+
+      // Draw 9:16 Scene & Character
+      function drawScene(t) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const beats = getDemoDialogueBeats();
+        const beatIndex = Math.min(beats.length - 1, Math.floor((t / state.duration) * beats.length));
+        const activeBeat = beats[beatIndex];
+
+        if (state.isPlaying && beatIndex !== state.activeLineIndex) {
+          state.activeLineIndex = beatIndex;
+          if (state.hindiVoiceEnabled) speakHindiLine(activeBeat.text);
+        }
+
+        const is3D = state.style === "3D";
+        ctx.clearRect(0, 0, w, h);
+
+        // Scene-based Sky & Ground
+        drawBackgroundScene(w, h, t, is3D, beatIndex);
+
+        // Hero Character (Left) & Buddy (Right)
+        const bounce1 = Math.abs(Math.sin(t * 4)) * 16;
+        const bounce2 = Math.abs(Math.cos(t * 3.4)) * 12;
+        drawHeroCharacter(state.character, 122, 424 - bounce1, is3D, t);
+        drawBuddyCharacter(250, 426 - bounce2, is3D, t);
+
+        // Top Story Banner
+        const shortTitle = (storyPromptEl.value.trim() || "Cartoon AI Studio • Demo").slice(0, 30);
+        ctx.fillStyle = "rgba(17, 12, 38, 0.74)";
+        roundRect(ctx, 18, 50, w - 36, 36, 12);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 13px 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(shortTitle + (shortTitle.length >= 30 ? "..." : ""), w / 2, 72);
+
+        // Subtitle Box
+        ctx.fillStyle = "rgba(15, 10, 34, 0.88)";
+        roundRect(ctx, 16, 488, w - 32, 128, 18);
+        ctx.fill();
+        ctx.strokeStyle = is3D ? "#38BDF8" : "#FACC15";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#FACC15";
+        ctx.font = "bold 13px 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(activeBeat.speaker, 30, 514);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "600 15px 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif";
+        wrapText(ctx, activeBeat.text, 30, 540, w - 60, 22);
+      }
+
+      function drawBackgroundScene(w, h, t, is3D, beatIndex) {
+        const skyPalette = {
+          village: ["#60A5FA", "#BAE6FD"],
+          jungle: ["#10B981", "#D1FAE5"],
+          city: ["#6366F1", "#FBCFE8"],
+          school: ["#38BDF8", "#FEF9C3"]
+        }[state.scene];
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 430);
+        skyGrad.addColorStop(0, skyPalette[0]);
+        skyGrad.addColorStop(1, skyPalette[1]);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sun
+        const sunY = 105 + Math.sin(t * 1.5) * 4;
+        ctx.fillStyle = "#FACC15";
+        ctx.beginPath();
+        ctx.arc(300, sunY, 30, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Clouds
+        drawCloud(((t * 20) % (w + 120)) - 60, 120, is3D);
+        drawCloud(((t * 14 + 170) % (w + 120)) - 60, 165, is3D);
+
+        if (state.scene === "village") {
+          drawHill(0, 425, 210, "#4ADE80", "#16A34A", is3D);
+          drawHill(w, 435, 220, "#22C55E", "#15803D", is3D);
+          // Hut
+          ctx.fillStyle = "#FDE68A";
+          ctx.fillRect(35, 345, 75, 75);
+          ctx.fillStyle = "#B45309";
+          ctx.beginPath();
+          ctx.moveTo(24, 345);
+          ctx.lineTo(72, 298);
+          ctx.lineTo(122, 345);
+          ctx.closePath();
+          ctx.fill();
+          // Mango Tree
+          drawTree(295, 422, is3D, t, true);
+        } else if (state.scene === "jungle") {
+          drawHill(90, 430, 190, "#15803D", "#065F46", is3D);
+          drawHill(280, 430, 210, "#16A34A", "#064E3B", is3D);
+          drawTree(52, 425, is3D, t, false);
+          drawTree(305, 425, is3D, t + 1, false);
+        } else if (state.scene === "city") {
+          const buildings = [
+            { x: 18, w: 62, h: 190, c: "#475569" },
+            { x: 86, w: 72, h: 240, c: "#64748B" },
+            { x: 168, w: 68, h: 170, c: "#334155" },
+            { x: 244, w: 94, h: 220, c: "#4F46E5" }
+          ];
+          buildings.forEach((b) => {
+            ctx.fillStyle = b.c;
+            ctx.fillRect(b.x, 422 - b.h, b.w, b.h);
+            ctx.fillStyle = "#FDE047";
+            for (let wy = 422 - b.h + 18; wy < 395; wy += 28) {
+              ctx.fillRect(b.x + 12, wy, 12, 14);
+              ctx.fillRect(b.x + b.w - 24, wy, 12, 14);
+            }
+          });
+        } else if (state.scene === "school") {
+          ctx.fillStyle = "#FCA5A5";
+          ctx.fillRect(65, 290, 230, 132);
+          ctx.fillStyle = "#DC2626";
+          ctx.beginPath();
+          ctx.moveTo(50, 290);
+          ctx.lineTo(180, 235);
+          ctx.lineTo(310, 290);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "bold 14px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("SCHOOL", 180, 326);
+          ctx.fillStyle = "#78350F";
+          ctx.fillRect(158, 355, 44, 67);
+        }
+
+        // Ground
+        ctx.fillStyle = state.scene === "city" ? "#475569" : "#22C55E";
+        ctx.fillRect(0, 422, w, h - 422);
+      }
+
+      function drawHeroCharacter(type, x, y, is3D, t) {
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.2)";
+        ctx.beginPath();
+        ctx.ellipse(x, 434, 30, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const colors = {
+          monkey: { body: "#B45309", face: "#FDE68A" },
+          lion: { body: "#F59E0B", face: "#FEF3C7" },
+          robot: { body: "#0284C7", face: "#E0F2FE" },
+          kid: { body: "#EC4899", face: "#FDBA74" }
+        }[type];
+
+        // Character Specific Extras
+        if (type === "lion") {
+          ctx.fillStyle = "#92400E";
+          ctx.beginPath();
+          ctx.arc(x, y - 46, 44, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (type === "monkey") {
+          ctx.fillStyle = colors.body;
+          ctx.beginPath();
+          ctx.arc(x - 32, y - 48, 12, 0, Math.PI * 2);
+          ctx.arc(x + 32, y - 48, 12, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (type === "robot") {
+          ctx.strokeStyle = "#1E293B";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(x, y - 80);
+          ctx.lineTo(x, y - 98);
+          ctx.stroke();
+          ctx.fillStyle = "#EF4444";
+          ctx.beginPath();
+          ctx.arc(x, y - 102, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Main Body/Head
+        if (is3D) {
+          const g = ctx.createRadialGradient(x - 10, y - 56, 6, x, y - 44, 42);
+          g.addColorStop(0, "#FFFFFF");
+          g.addColorStop(0.28, colors.body);
+          g.addColorStop(1, "#1E1B4B");
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = colors.body;
+        }
+
+        if (type === "robot") {
+          roundRect(ctx, x - 32, y - 78, 64, 68, 14);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y - 44, 34, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!is3D) {
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#1E1B4B";
+          ctx.stroke();
+        }
+
+        if (type === "kid") {
+          ctx.fillStyle = "#2563EB";
+          ctx.beginPath();
+          ctx.arc(x, y - 64, 28, Math.PI, 0);
+          ctx.fill();
+        }
+
+        // Face Patch
+        ctx.fillStyle = colors.face;
+        ctx.beginPath();
+        ctx.ellipse(x, y - 38, 22, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes & Smile
+        ctx.fillStyle = "#18132B";
+        ctx.beginPath();
+        ctx.arc(x - 9, y - 44, 3.5, 0, Math.PI * 2);
+        ctx.arc(x + 9, y - 44, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#18132B";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.arc(x, y - 36, 9, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Waving Arm
+        ctx.strokeStyle = colors.body;
+        ctx.lineWidth = 8;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x + 28, y - 38);
+        ctx.lineTo(x + 48, y - 58 + Math.sin(t * 6) * 9);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBuddyCharacter(x, y, is3D, t) {
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.18)";
+        ctx.beginPath();
+        ctx.ellipse(x, 434, 22, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = is3D ? "#38BDF8" : "#0EA5E9";
+        ctx.beginPath();
+        ctx.arc(x, y - 28, 24, 0, Math.PI * 2);
+        ctx.fill();
+        if (!is3D) {
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#1E1B4B";
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(x - 7, y - 34, 5, 0, Math.PI * 2);
+        ctx.arc(x + 7, y - 34, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#18132B";
+        ctx.beginPath();
+        ctx.arc(x - 7, y - 34, 2.5, 0, Math.PI * 2);
+        ctx.arc(x + 7, y - 34, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.moveTo(x - 4, y - 26);
+        ctx.lineTo(x + 4, y - 26);
+        ctx.lineTo(x, y - 20);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCloud(x, y, is3D) {
+        ctx.save();
+        ctx.fillStyle = is3D ? "rgba(255,255,255,0.9)" : "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(x, y, 18, 0, Math.PI * 2);
+        ctx.arc(x + 20, y - 7, 22, 0, Math.PI * 2);
+        ctx.arc(x + 42, y, 17, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawHill(cx, cy, r, c1, c2, is3D) {
+        ctx.save();
+        if (is3D) {
+          const g = ctx.createRadialGradient(cx, cy - r * 0.4, 15, cx, cy, r);
+          g.addColorStop(0, c1);
+          g.addColorStop(1, c2);
+          ctx.fillStyle = g;
+        } else {
+          ctx.fillStyle = c1;
+        }
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, Math.PI, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawTree(x, y, is3D, t, withMangoes) {
+        const sway = Math.sin(t * 2) * 3;
+        ctx.fillStyle = "#78350F";
+        roundRect(ctx, x - 9, y - 92, 18, 92, 5);
+        ctx.fill();
+        ctx.fillStyle = is3D ? "#15803D" : "#16A34A";
+        ctx.beginPath();
+        ctx.arc(x + sway, y - 118, 44, 0, Math.PI * 2);
+        ctx.fill();
+        if (withMangoes) {
+          ctx.fillStyle = "#FACC15";
+          ctx.beginPath();
+          ctx.arc(x - 14 + sway, y - 108, 6, 0, Math.PI * 2);
+          ctx.arc(x + 15 + sway, y - 122, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+        const words = text.split(" ");
+        let line = "";
+        let currY = y;
+        for (let n = 0; n < words.length; n++) {
+          const testLine = line + words[n] + " ";
+          if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+            ctx.fillText(line.trim(), x, currY);
+            line = words[n] + " ";
+            currY += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        ctx.fillText(line.trim(), x, currY);
+      }
+
+      downloadBtn.addEventListener("click", () => {
+        if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
+          showToast("Demo video export is not supported in this viewer. Open in Chrome!");
+          return;
+        }
+        downloadBtn.disabled = true;
+        downloadBtn.innerHTML = "<span>⏳</span><span>Exporting 4s Demo Clip...</span>";
+        const stream = canvas.captureStream(30);
+        const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+        const recorder = new MediaRecorder(stream, { mimeType });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `cartoon-ai-${state.character}-${state.style.toLowerCase()}-demo.webm`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = "<span>⬇️</span><span>Download Demo Video (.webm)</span>";
+          showToast("Demo video downloaded!");
+        };
+        if (!state.isPlaying) startPlayback();
+        recorder.start();
+        setTimeout(() => { if (recorder.state === "recording") recorder.stop(); }, 4000);
+      });
+
+      updateMetaBadges();
+      updateTimelineUI();
+      drawScene(0);
+    })();
+  </script>
+</body>
+</html>
